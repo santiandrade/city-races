@@ -79,6 +79,7 @@ ICONS = {
 }
 
 ARROW = '<svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h2v1h1v1h1v1h1v-1h1v-1h1v-1h2v2h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z"/></svg>'
+ARROW_UP = '<svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 7h2v-1h1v-1h1v-1h1v1h1v1h1v1h2v-2h-1v-1h-1v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-1v1h-1z"/></svg>'
 NEW_TAB = 'target="_blank" rel="noopener"'
 
 
@@ -107,7 +108,12 @@ def social(url, name):
 
 def down(target, label):
     """The arrow that takes to the next scene."""
-    return f'<a class="down" href="#{target}" aria-label="{label}">{ARROW}</a>'
+    return f'<a class="arrow" href="#{target}" aria-label="{label}">{ARROW}</a>'
+
+
+def up(target, label):
+    """The arrow that takes to the previous scene."""
+    return f'<a class="arrow up" href="#{target}" aria-label="{label}">{ARROW_UP}</a>'
 
 
 def video(root, name):
@@ -151,8 +157,10 @@ def build(lang):
     sections = "\n".join(
         f'''<section class="game" id="{name}">
 <div class="content"><h2><span>{title}</span></h2><p class="pitch">{escape(pitch)}</p></div>
+{up(previous, previous_title)}
 {down(following, following_title)}
-</section>''' for name, title, pitch, following, following_title in zip(SCENES, titles, ui["pitches"], (*SCENES[1:], "more"), titles[1:]))
+</section>''' for name, title, pitch, previous, previous_title, following, following_title in zip(
+            SCENES, titles, ui["pitches"], ("top", *SCENES), ("City Races", *titles), (*SCENES[1:], "more"), titles[1:]))
     bullets = "".join(f"<li>{item.lstrip('• ')}</li>" for item in items.split("\n"))
     notes = "".join(f"<p>{escape(p)}</p>" for p in closing)
 
@@ -203,6 +211,7 @@ def build(lang):
 <div><h2>{titles[4]}</h2><ul>{bullets}</ul></div>
 <div class="notes">{notes}<p class="links">{get}</p></div>
 </div>
+{up(SCENES[-1], titles[3])}
 </section>
 </main>
 <footer>
