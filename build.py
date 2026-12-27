@@ -1,4 +1,5 @@
 """Builds the static pages from texts.md: python build.py"""
+import hashlib
 import html
 import re
 from pathlib import Path
@@ -68,6 +69,12 @@ def shot(name, alt, root, sizes, height=900):
             f'{root}assets/{name}-1600.webp 1600w" sizes="{sizes}" width="1600" height="{height}" loading="lazy" alt="{alt}">')
 
 
+def versioned(name):
+    """A style or script with a mark of its content, so that browsers never mix a new page with an old cached copy."""
+    content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+    return f"{name}?v={hashlib.sha256(content).hexdigest()[:8]}"
+
+
 def page_url(lang):
     return BASE_URL + ("" if lang == "en" else f"{lang}/")
 
@@ -112,7 +119,7 @@ def build(lang):
 <meta property="og:image" content="{BASE_URL}assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}assets/icon.png">
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}{versioned("style.css")}">
 </head>
 <body>
 <div class="bar">
@@ -160,7 +167,7 @@ def build(lang):
 <a href="{DISCORD_URL}">{escape(ui["discord"])}</a>
 <small>{escape(ui["marks"])}</small>
 </div></footer>
-<script src="{root}trailer.js" defer></script>
+<script src="{root}{versioned("trailer.js")}" defer></script>
 </body>
 </html>
 """
