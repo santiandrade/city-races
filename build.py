@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 BASE_URL = "https://santiandrade.github.io/city-races/"
+STUDIO_URL = "https://histeriagamedev.com/"
 STORE_URL = "https://play.google.com/store/apps/details?id=com.histeriagamedev.cityraces"
 PRIVACY_URL = "https://longing-flannel-6b4.notion.site/City-Races-Privacy-Policy-4155b9a16ae9818fb7c1e1224dac6d00"
 PRIVACY_URL_ES = "https://longing-flannel-6b4.notion.site/p/City-Races-Pol-tica-de-privacidad-4155b9a16ae98126bd1ccd7a4a52f6f3"
@@ -114,8 +115,11 @@ def build(lang):
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
+<div class="bar">
+<a class="home" href="{STUDIO_URL}{"" if lang == "en" else lang + "/"}"><img src="{root}assets/studio-logo.png" width="1200" height="440" alt="Histeria Gamedev"></a>
+<nav aria-label="{ui["languages"]}">{languages}</nav>
+</div>
 <header class="hero">
-<nav class="languages" aria-label="{ui["languages"]}">{languages}</nav>
 <ul class="strips" aria-hidden="true">{strips}</ul>
 <img class="hero-car" src="{root}assets/taxi-car.webp" width="1100" height="708" alt="">
 <div class="hero-text">
