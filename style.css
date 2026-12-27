@@ -12,7 +12,7 @@
   --cruise: #38c6ff;
   --slant: -12deg;
   --cut: clamp(1.5rem, 5vw, 4.5rem);
-  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --gutter: clamp(1.25rem, 6vw, 6.5rem);
   --bar: 4rem;
 }
 
@@ -25,7 +25,8 @@ a { color: inherit; }
 
 h1, h2 { font: italic 900 clamp(1.2rem, 0.6rem + 3.6vw, 4rem)/1.02 "Archivo Expanded", "Arial Black", sans-serif; text-wrap: balance; overflow-wrap: break-word; }
 
-/* The studio's bar, as in https://histeriagamedev.com/: its logo takes back there. */
+/* The studio's bar, as in https://histeriagamedev.com/: its logo takes back there. Its measures, --gutter and --bar are the same in both sites,
+   so that nothing moves when going from one to the other. */
 .bar { position: fixed; inset: 0 0 auto; z-index: 5; height: var(--bar); padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; background: #0a1020; }
 .home { padding: 0.5rem 0; }
 .home img { width: auto; max-width: none; height: 2.4rem; image-rendering: pixelated; }
@@ -115,6 +116,10 @@ footer small { flex-basis: 100%; font-size: 1.05rem; }
   .intro, .game .wrap, .pair, .features .wrap { grid-template-columns: minmax(0, 1fr); }
   .game.cruise .shot { order: 0; }
   .trailer .button { left: 1rem; bottom: 1rem; font-size: 1.25rem; padding: 0.6rem 1.1rem; }
+}
+
+@media (max-height: 32rem) {
+  :root { --bar: 3.25rem; }
 }
 
 @media (max-width: 22.5rem) {
