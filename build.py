@@ -21,7 +21,7 @@ UI = {
                privacy="Privacy policy", languages="Languages",
                cities=("New York", "Tokyo", "Paris", "London", "Barcelona", "Buenos Aires"),
                marks="Google Play is a trademark of Google LLC.",
-               trailer="Trailer", close="Close", soon="Coming soon", see="See the game",
+               trailer="Trailer", close="Close", soon="Coming soon",
                pause="Pause the videos", play="Play the videos",
                pitches=("Reach your client before time runs out and get them there fast: the quicker the ride, the bigger the tip.",
                         "No timers and no score. You choose the hour, the weather and the music, and the GPS takes you to each city's landmarks.",
@@ -31,7 +31,7 @@ UI = {
                privacy="Política de privacidad", languages="Idiomas",
                cities=("Nueva York", "Tokio", "París", "Londres", "Barcelona", "Buenos Aires"),
                marks="Google Play es una marca de Google LLC.",
-               trailer="Tráiler", close="Cerrar", soon="Próximamente", see="Ver el juego",
+               trailer="Tráiler", close="Cerrar", soon="Próximamente",
                pause="Pausar los vídeos", play="Reproducir los vídeos",
                pitches=("Recoge al cliente antes de que se acabe el tiempo y llévalo a su destino: cuanto más rápido, mejor propina.",
                         "Sin relojes ni puntuación. Tú eliges la hora, el tiempo y la música, y el GPS te lleva a los monumentos de cada ciudad.",
@@ -41,7 +41,7 @@ UI = {
                privacy="Politique de confidentialité (en anglais)", languages="Langues",
                cities=("New York", "Tokyo", "Paris", "Londres", "Barcelone", "Buenos Aires"),
                marks="Google Play est une marque de Google LLC.",
-               trailer="Bande-annonce", close="Fermer", soon="Bientôt", see="Voir le jeu",
+               trailer="Bande-annonce", close="Fermer", soon="Bientôt",
                pause="Mettre les vidéos en pause", play="Lire les vidéos",
                pitches=("Rejoignez votre client avant la fin du chrono et conduisez-le à destination : plus vous êtes rapide, plus le pourboire est gros.",
                         "Ni chrono ni score. Vous choisissez l'heure, la météo et la musique, et le GPS vous mène aux monuments de chaque ville.",
@@ -51,7 +51,7 @@ UI = {
                privacy="Datenschutzerklärung (auf Englisch)", languages="Sprachen",
                cities=("New York", "Tokio", "Paris", "London", "Barcelona", "Buenos Aires"),
                marks="Google Play ist eine Marke von Google LLC.",
-               trailer="Trailer", close="Schließen", soon="Demnächst", see="Zum Spiel",
+               trailer="Trailer", close="Schließen", soon="Demnächst",
                pause="Videos anhalten", play="Videos abspielen",
                pitches=("Erreiche deinen Fahrgast, bevor die Zeit abläuft, und bring ihn ans Ziel: Je schneller du bist, desto höher das Trinkgeld.",
                         "Ohne Uhr und ohne Punkte. Du wählst Uhrzeit, Wetter und Musik, und das GPS führt dich zu den Sehenswürdigkeiten jeder Stadt.",
@@ -61,7 +61,7 @@ UI = {
                privacy="Informativa sulla privacy (in inglese)", languages="Lingue",
                cities=("New York", "Tokyo", "Parigi", "Londra", "Barcellona", "Buenos Aires"),
                marks="Google Play è un marchio di Google LLC.",
-               trailer="Trailer", close="Chiudi", soon="Prossimamente", see="Guarda il gioco",
+               trailer="Trailer", close="Chiudi", soon="Prossimamente",
                pause="Metti in pausa i video", play="Riproduci i video",
                pitches=("Raggiungi il cliente prima che scada il tempo e portalo a destinazione: più sei veloce, più alta è la mancia.",
                         "Niente cronometro né punteggio. Scegli tu l'ora, il meteo e la musica, e il GPS ti porta ai monumenti di ogni città.",
@@ -106,16 +106,6 @@ def social(url, name):
     return f'<a href="{url}" {NEW_TAB} aria-label="{name}" title="{name}">{icon(name)}</a>'
 
 
-def down(target, label):
-    """The arrow that takes to the next scene."""
-    return f'<a class="arrow" href="#{target}" aria-label="{label}">{ARROW}</a>'
-
-
-def up(target, label):
-    """The arrow that takes to the previous scene."""
-    return f'<a class="arrow up" href="#{target}" aria-label="{label}">{ARROW_UP}</a>'
-
-
 def video(root, name):
     """A background video: its poster comes first and scroll.js loads the rest a scene ahead."""
     path = f"{root}assets/video-{name}"
@@ -155,12 +145,9 @@ def build(lang):
     soon = "".join(f"<li>{icon(name)}{name}</li>" for name in ("App Store", "Steam"))
     scenes = "\n".join(f'<div class="scene" data-for="{name}">{video(root, name)}</div>' for name in SCENES)
     sections = "\n".join(
-        f'''<section class="game" id="{name}">
+        f'''<section class="game" id="{name}" data-name="{title}">
 <div class="content"><h2><span>{title}</span></h2><p class="pitch">{escape(pitch)}</p></div>
-{up(previous, previous_title)}
-{down(following, following_title)}
-</section>''' for name, title, pitch, previous, previous_title, following, following_title in zip(
-            SCENES, titles, ui["pitches"], ("top", *SCENES), ("City Races", *titles), (*SCENES[1:], "more"), titles[1:]))
+</section>''' for name, title, pitch in zip(SCENES, titles, ui["pitches"]))
     bullets = "".join(f"<li>{item.lstrip('• ')}</li>" for item in items.split("\n"))
     notes = "".join(f"<p>{escape(p)}</p>" for p in closing)
 
@@ -195,23 +182,21 @@ def build(lang):
 <nav aria-label="{ui["languages"]}">{languages}</nav>
 </header>
 <main>
-<section class="hero" id="top">
+<section class="hero" id="top" data-name="City Races">
 <div class="content">
 <h1><img src="{root}assets/logo.webp" width="1000" height="403" alt="City Races"></h1>
 <p class="pitch">{tagline}</p>
 <p class="links">{get_short}<a class="button" id="trailer" href="https://youtu.be/{TRAILER_ID}" {NEW_TAB} data-video="{TRAILER_ID}">{icon("YouTube")}{escape(ui["trailer"])}</a></p>
 <div class="soon"><p>{escape(ui["soon"])}</p><ul>{soon}</ul></div>
 </div>
-{down("taxi", escape(ui["see"]))}
 </section>
 {sections}
-<section class="more" id="more">
+<section class="more" id="more" data-name="{titles[4]}">
 <div class="checker"></div>
 <div class="columns">
 <div><h2>{titles[4]}</h2><ul>{bullets}</ul></div>
 <div class="notes">{notes}<p class="links">{get}</p></div>
 </div>
-{up(SCENES[-1], titles[3])}
 </section>
 </main>
 <footer>
@@ -223,6 +208,8 @@ def build(lang):
 <a href="{PRIVACY_URL_ES if lang == "es" else PRIVACY_URL}" {NEW_TAB}>{escape(ui["privacy"])}</a>
 <small>© 2026 Histeria Gamedev. {escape(ui["marks"])}</small>
 </footer>
+<a class="arrow up" href="#top" hidden>{ARROW_UP}</a>
+<a class="arrow down" href="#taxi" hidden>{ARROW}</a>
 <button class="motion" type="button" data-pause="{escape(ui["pause"])}" data-play="{escape(ui["play"])}" aria-label="{escape(ui["pause"])}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="when-playing" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="when-paused" d="M7 4l13 8-13 8z"/></svg></button>
 <dialog class="player" aria-label="{escape(ui["trailer"])}"><button type="button" aria-label="{escape(ui["close"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l7 7 7-7 3 3-7 7 7 7-3 3-7-7-7 7-3-3 7-7-7-7z"/></svg></button></dialog>
 <script src="{root}{versioned("scroll.js")}" defer></script>
